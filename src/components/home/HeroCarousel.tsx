@@ -1,63 +1,203 @@
-import FlexCarousel from "@/components/ui/FlexCarousel";
+"use client";
+
+import Image from "next/image";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import { Icon } from "@/components/ui/Icon";
 import { heroCarouselItems } from "@/lib/data/hero-carousel";
 
 export function HeroCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const dragRef = useRef({ pointerId: -1, startX: 0, moved: false });
+
+  const show = (index: number) => {
+    const count = heroCarouselItems.length;
+    setActiveIndex((index + count) % count);
+  };
+
+  const move = (direction: -1 | 1) => show(activeIndex + direction);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % heroCarouselItems.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      moved: false,
+    };
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragRef.current.pointerId !== event.pointerId) return;
+    if (Math.abs(event.clientX - dragRef.current.startX) > 8)
+      dragRef.current.moved = true;
+  };
+
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== event.pointerId) return;
+
+    const distance = event.clientX - drag.startX;
+    if (Math.abs(distance) > 45) {
+      setActiveIndex(
+        (index) =>
+          (index + (distance < 0 ? 1 : -1) + heroCarouselItems.length) %
+          heroCarouselItems.length,
+      );
+    }
+    drag.pointerId = -1;
+    if (drag.moved)
+      window.setTimeout(() => {
+        dragRef.current.moved = false;
+      }, 0);
+  };
+
+  const handlePointerCancel = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragRef.current.pointerId !== event.pointerId) return;
+    dragRef.current.pointerId = -1;
+    dragRef.current.moved = false;
+  };
+
+  const previousIndex =
+    (activeIndex - 1 + heroCarouselItems.length) % heroCarouselItems.length;
+  const nextIndex = (activeIndex + 1) % heroCarouselItems.length;
+  const active = heroCarouselItems[activeIndex];
+  const previous = heroCarouselItems[previousIndex];
+  const next = heroCarouselItems[nextIndex];
+
   return (
-    <section
-      className="home-hero relative isolate flex min-h-[700px] items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat px-0 pb-24 pt-28 text-white sm:min-h-[820px] sm:pb-32 sm:pt-32"
-      style={{
-        backgroundImage:
-          "linear-gradient(180deg, rgba(4, 18, 39, 0.08) 0%, rgba(4, 18, 39, 0.18) 100%), url('/images/beranda/hero-bg.png')"
-      }}
-      aria-label="Informasi utama Kabupaten Muara Enim"
-    >
-      <div className="relative z-10 h-[480px] w-full max-w-none sm:h-[500px]">
-        <FlexCarousel
-          items={heroCarouselItems}
-          preset="arch"
-          intro="bloom"
-          cardHeight={0.395}
-          gap={40}
-          squeeze={0.2}
-          focusOnClick
-          captions
-          fit="landscape"
-          radius={40}
-          lensWidth={2}
-          lensHeight={2}  
-          tilt={0}
-          roundness={1}
-          bend={0.33}
-          reach={0.36}
-          curl="fall"
-          dispersion={0.94}
-          liquid={0}
-          followCursor={false}
-          autoplay
-          interval={2.5}
-          captureWheel={false}
-          className="text-white"
-        />
+    <section className="home-carousel" aria-label="Berita pilihan">
+      <div
+        className="home-carousel-stage"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onClickCapture={(event) => {
+          if (dragRef.current.moved) {
+            event.preventDefault();
+            event.stopPropagation();
+            dragRef.current.moved = false;
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            move(-1);
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            move(1);
+          }
+        }}
+        tabIndex={0}
+        aria-label="Carousel berita. Gunakan tombol panah, klik panel samping, atau seret kartu."
+      >
+        <button
+          className="home-carousel-preview home-carousel-preview-left"
+          type="button"
+          onClick={() => show(previousIndex)}
+          aria-label={`Berita sebelumnya: ${previous.title}`}
+        >
+          <Image
+            className="home-carousel-preview-image"
+            src={previous.src}
+            alt=""
+            fill
+            sizes="14vw"
+            draggable={false}
+          />
+          <span>{previous.title}</span>
+        </button>
+
+        <article
+          className="home-carousel-current"
+          key={active.src}
+          aria-live="polite"
+        >
+          <div className="home-carousel-media">
+            <Image
+              className="home-carousel-image"
+              src={active.src}
+              alt={active.alt}
+              fill
+              sizes="(max-width: 760px) 100vw, 34vw"
+              priority
+              draggable={false}
+            />
+            <span className="home-carousel-media-tag">DISKOMINFOSP</span>
+          </div>
+          <div className="home-carousel-copy">
+            <h2 className="home-carousel-title">{active.title}</h2>
+            <p>{active.subtitle}</p>
+            <span className="home-carousel-source">
+              Portal Resmi Pemerintah Kabupaten Muara Enim
+            </span>
+          </div>
+        </article>
+
+        <button
+          className="home-carousel-preview home-carousel-preview-right"
+          type="button"
+          onClick={() => show(nextIndex)}
+          aria-label={`Berita berikutnya: ${next.title}`}
+        >
+          <Image
+            className="home-carousel-preview-image"
+            src={next.src}
+            alt=""
+            fill
+            sizes="14vw"
+            draggable={false}
+          />
+          <span>{next.title}</span>
+        </button>
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-0 h-[185px] sm:h-[240px]" aria-hidden="true">
-        <svg className="h-full w-full" viewBox="0 0 1440 240" preserveAspectRatio="none">
-          <path
-            fill="#d9a629"
-            d="M0 132C190 43 327 73 516 126c233 65 498 70 924-126v240H0Z"
-          />
-          <path
-            fill="#078fc3"
-            d="M0 167c191-84 337-47 533-12 259 47 532 56 907-61v146H0Z"
-          />
-          <path
-            fill="#159ac5"
-            d="M0 193c205-83 354-42 559-13 270 39 546 34 881-60v120H0Z"
-          />
-          <path
-            fill="#2360c4"
-            d="M0 218c194-82 347-47 556-18 271 37 542 25 884-57v97H0Z"
-          />
-        </svg>
+
+      <div className="home-carousel-controls" aria-label="Kontrol carousel">
+        <button
+          className="home-carousel-arrow home-carousel-arrow-prev"
+          type="button"
+          onClick={() => move(-1)}
+          aria-label="Berita sebelumnya"
+        >
+          <Icon name="arrow" size={19} />
+        </button>
+        <div className="home-carousel-dots" aria-label="Pilih berita">
+          {heroCarouselItems.map((item, index) => (
+            <button
+              className={`home-carousel-dot${activeIndex === index ? " is-active" : ""}`}
+              key={item.title}
+              type="button"
+              onClick={() => show(index)}
+              aria-label={`Berita ${index + 1}: ${item.title}`}
+              aria-current={activeIndex === index ? "true" : undefined}
+            />
+          ))}
+        </div>
+        <span className="home-carousel-count">
+          {String(activeIndex + 1).padStart(2, "0")} /{" "}
+          {String(heroCarouselItems.length).padStart(2, "0")}
+        </span>
+        <button
+          className="home-carousel-arrow"
+          type="button"
+          onClick={() => move(1)}
+          aria-label="Berita berikutnya"
+        >
+          <Icon name="arrow" size={19} />
+        </button>
       </div>
     </section>
   );

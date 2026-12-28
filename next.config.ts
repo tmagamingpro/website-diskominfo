@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  allowedDevOrigins: ["10.173.18.37"],
+  allowedDevOrigins: ["10.173.18.37", "192.168.50.251"],
   turbopack: {
     rules: {
       "*.css": {

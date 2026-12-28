@@ -7,7 +7,9 @@ export const metadata: Metadata = {
     "Portal resmi Dinas Komunikasi, Informatika, Statistik dan Persandian Kabupaten Muara Enim.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
       <body>{children}</body>
