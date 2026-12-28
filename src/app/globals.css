@@ -85,67 +85,12 @@ summary {
   gap: 13px;
   min-width: 330px;
 }
-.brand-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
+.brand-logo {
+  display: block;
   flex: 0 0 56px;
   width: 56px;
   height: 56px;
-  border: 2px solid #39c3d2;
-  border-radius: 50%;
-  background: white;
-  box-shadow:
-    inset 0 0 0 4px #fff,
-    inset 0 0 0 5px #d8eaf0;
-}
-.brand-mark::before,
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-}
-.brand-mark::before {
-  left: 3px;
-  top: 14px;
-}
-.brand-mark::after {
-  right: 4px;
-  bottom: 12px;
-}
-.brand-mark i {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: #078fc7;
-  transform: rotate(45deg);
-}
-.brand-mark i:nth-child(1) {
-  top: 13px;
-  left: 22px;
-}
-.brand-mark i:nth-child(2) {
-  top: 23px;
-  left: 13px;
-  background: #2058a9;
-}
-.brand-mark i:nth-child(3) {
-  top: 23px;
-  left: 31px;
-  background: #2058a9;
-}
-.brand-mark i:nth-child(4) {
-  top: 33px;
-  left: 22px;
-}
-.brand-mark i:nth-child(5) {
-  top: 23px;
-  left: 22px;
-  background: #f1af1c;
+  object-fit: contain;
 }
 .brand-copy,
 .brand-copy strong,
@@ -1094,10 +1039,12 @@ summary {
   align-items: center;
   gap: 12px;
 }
-.footer-brand-mark {
+.footer-brand-logo {
+  display: block;
   flex-basis: 56px;
   width: 56px;
   height: 56px;
+  object-fit: contain;
 }
 .footer-brand-copy,
 .footer-brand-copy strong,
@@ -1418,11 +1365,10 @@ summary {
   .brand {
     gap: 9px;
   }
-  .brand-mark {
+  .brand-logo {
     flex-basis: 44px;
     width: 44px;
     height: 44px;
-    transform: scale(0.88);
   }
   .brand-copy strong {
     max-width: 195px;
@@ -1672,11 +1618,10 @@ summary {
     grid-template-columns: 1fr;
     gap: 26px;
   }
-  .footer-brand-mark {
+  .footer-brand-logo {
     flex-basis: 50px;
     width: 50px;
     height: 50px;
-    transform: none;
   }
   .footer-brand-copy strong {
     font-size: 13px;

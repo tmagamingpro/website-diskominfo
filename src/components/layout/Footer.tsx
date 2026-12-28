@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import AnimatedContent from "@/components/ui/AnimatedContent";
 
@@ -17,13 +18,13 @@ export function Footer() {
             aria-label="Identitas DISKOMINFOSP"
           >
             <Link className="footer-brand" href="/">
-              <span className="brand-mark footer-brand-mark" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
+              <Image
+                className="footer-brand-logo"
+                src="/images/brand/logo-diskominfo.png"
+                alt=""
+                width={56}
+                height={56}
+              />
               <span className="footer-brand-copy">
                 <strong>Portal Resmi DISKOMINFO-SP</strong>
                 <small>Pemerintah Kabupaten Muara Enim</small>

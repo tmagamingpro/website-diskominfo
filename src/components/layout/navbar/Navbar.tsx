@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { LocationDropdown } from "./LocationDropdown";
 import { ProfilDropdown } from "./ProfilDropdown";
 import { WeatherWidget } from "./WeatherWidget";
@@ -11,13 +12,14 @@ function Brand() {
       href="/"
       aria-label="Portal Resmi DISKOMINFOSP, Beranda"
     >
-      <span className="brand-mark">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
+      <Image
+        className="brand-logo"
+        src="/images/brand/logo-diskominfo.png"
+        alt=""
+        width={56}
+        height={56}
+        priority
+      />
       <span className="brand-copy">
         <strong>Portal Resmi DISKOMINFOSP</strong>
         <small>Pemerintah Kabupaten Muara Enim</small>
