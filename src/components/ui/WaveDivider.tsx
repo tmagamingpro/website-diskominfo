@@ -4,9 +4,9 @@ export function WaveDivider() {
       <svg viewBox="0 0 1440 240" preserveAspectRatio="none" focusable="false">
         <defs>
           <linearGradient id="wave-main" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#2455c7" />
-            <stop offset="52%" stopColor="#187fc4" />
-            <stop offset="100%" stopColor="#0799bd" />
+            <stop offset="0%" stopColor="var(--welcome-wave-left)" />
+            <stop offset="52%" stopColor="var(--welcome-wave-middle)" />
+            <stop offset="100%" stopColor="var(--welcome-wave-right)" />
           </linearGradient>
           <linearGradient id="wave-ribbon" x1="0" x2="1" y1="0" y2="0">
             <stop offset="0%" stopColor="#c58e20" />

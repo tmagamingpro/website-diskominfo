@@ -3,6 +3,9 @@
 :root {
   color-scheme: light;
   --wave-divider-height: clamp(115px, 18vw, 220px);
+  --welcome-wave-left: #2455c7;
+  --welcome-wave-middle: #187fc4;
+  --welcome-wave-right: #0799bd;
   --navy: #193d72;
   --navy-deep: #051a3a;
   --blue: #1762c5;
@@ -269,13 +272,19 @@ summary {
   z-index: 1;
   margin-top: -2px;
   padding: 70px 28px 105px;
-  background: linear-gradient(
-    180deg,
-    #2360c4 0%,
-    #1594c8 45%,
-    #d8e7f6 78%,
-    #fff 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(216, 231, 246, 0) 38%,
+      rgba(216, 231, 246, 0.92) 78%,
+      #fff 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--welcome-wave-left) 0%,
+      var(--welcome-wave-middle) 52%,
+      var(--welcome-wave-right) 100%
+    );
 }
 .wave-divider {
   position: absolute;
@@ -311,6 +320,8 @@ summary {
       rgba(119, 223, 239, 0.3),
       transparent 28%
     );
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
   pointer-events: none;
 }
 .welcome-inner {
