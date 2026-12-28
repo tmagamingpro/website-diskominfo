@@ -1,0 +1,16 @@
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <main className="not-found-page">
+      <div className="not-found-card">
+        <span className="not-found-code">404</span>
+        <h1>Halaman tidak ditemukan</h1>
+        <p>Halaman yang Anda cari mungkin sudah dipindahkan atau alamatnya tidak tersedia.</p>
+        <Link className="not-found-link" href="/">
+          Kembali ke Beranda
+        </Link>
+      </div>
+    </main>
+  );
+}
