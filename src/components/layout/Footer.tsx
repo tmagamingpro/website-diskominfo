@@ -52,6 +52,7 @@ export function Footer() {
             <h2>Jelajahi</h2>
             <Link href="/">Beranda</Link>
             <Link href="/artikel">Artikel</Link>
+            <Link href="/aboutme">Profil</Link>
           </nav>
 
           <section

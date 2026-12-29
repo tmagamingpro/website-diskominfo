@@ -158,11 +158,25 @@ summary {
 }
 .dropdown-panel a,
 .dropdown-panel > span,
-.dropdown-panel > strong {
+.dropdown-panel > strong,
+.dropdown-panel .location-option {
   padding: 9px 10px;
   border-radius: 9px;
 }
+.dropdown-panel .location-option {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .dropdown-panel a:hover {
+  background: #eff7fb;
+  color: #087da9;
+}
+.dropdown-panel .location-option:hover,
+.dropdown-panel .location-option[aria-pressed="true"] {
   background: #eff7fb;
   color: #087da9;
 }
@@ -197,6 +211,10 @@ summary {
 }
 .weather-widget small {
   font-size: 12px;
+}
+.weather-widget .weather-note {
+  color: #8493a7;
+  font-size: 10px;
 }
 .location-dropdown > summary {
   color: var(--navy);
@@ -999,19 +1017,8 @@ summary {
   margin-bottom: 4px;
 }
 .send-button {
-  display: inline-flex;
-  align-items: center;
   align-self: flex-end;
-  gap: 11px;
   margin-top: auto;
-  padding: 14px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--navy);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
 }
 
 .site-footer {

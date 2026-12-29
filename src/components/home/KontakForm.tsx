@@ -1,4 +1,5 @@
-import { Icon } from "@/components/ui/Icon";
+import FoldSend from "@/components/ui/FoldSend";
+import { PhoneNumberInput } from "./PhoneNumberInput";
 
 export function KontakForm() {
   return (
@@ -21,6 +22,7 @@ export function KontakForm() {
                 name="name"
                 autoComplete="name"
                 placeholder="Nama lengkap"
+                required
               />
             </label>
             <label>
@@ -30,16 +32,12 @@ export function KontakForm() {
                 type="email"
                 autoComplete="email"
                 placeholder="nama@email.com"
+                required
               />
             </label>
             <label>
               Nomor Telp.
-              <input
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                placeholder="08xx xxxx xxxx"
-              />
+              <PhoneNumberInput />
             </label>
           </div>
           <div className="contact-column">
@@ -53,11 +51,17 @@ export function KontakForm() {
                 name="message"
                 rows={5}
                 placeholder="Tuliskan pesan Anda..."
+                required
               />
             </label>
-            <button className="send-button" type="button">
-              <Icon name="send" size={21} /> Kirim Pesan
-            </button>
+            <FoldSend
+              className="send-button"
+              label="Kirim Pesan"
+              pendingLabel="Mengirim..."
+              successLabel="Terkirim"
+              retryLabel="Coba Lagi"
+              background="var(--navy)"
+            />
           </div>
         </div>
       </form>

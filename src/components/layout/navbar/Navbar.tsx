@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { LocationDropdown } from "./LocationDropdown";
 import { ProfilDropdown } from "./ProfilDropdown";
-import { WeatherWidget } from "./WeatherWidget";
+import { WeatherLocation } from "./WeatherLocation";
 import AnimatedContent from "@/components/ui/AnimatedContent";
 
 function Brand() {
@@ -45,8 +44,7 @@ export function Navbar() {
           <ProfilDropdown />
         </nav>
         <div className="header-tools">
-          <WeatherWidget />
-          <LocationDropdown />
+          <WeatherLocation />
         </div>
         <details className="mobile-nav">
           <summary aria-label="Buka menu">

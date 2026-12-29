@@ -1,15 +1,25 @@
 import { Icon } from "@/components/ui/Icon";
 
-export function WeatherWidget() {
+type WeatherWidgetProps = {
+  location: string;
+  temperature: number;
+  condition: string;
+};
+
+export function WeatherWidget({
+  location,
+  temperature,
+  condition,
+}: WeatherWidgetProps) {
   return (
     <div
       className="weather-widget"
-      aria-label="Cuaca Muara Enim, 23 derajat, berawan"
+      aria-label={`Cuaca simulasi Kecamatan ${location}, ${temperature} derajat, ${condition}`}
     >
       <Icon name="cloud" size={28} />
       <span>
-        <strong>23°C</strong>
-        <small>Berawan</small>
+        <strong>{temperature}°C</strong>
+        <small>{condition}</small>
       </span>
     </div>
   );
