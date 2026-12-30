@@ -40,3 +40,6 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 1. npm install ogl
 2. npm install gsap
 3. npm install motion
+4. npm install leaflet@beta
+5. npx shadcn@latest add @react-bits/LatticeLoader-TS-TW
+6. npx shadcn@latest add @react-bits/GlassIcons-TS-TW

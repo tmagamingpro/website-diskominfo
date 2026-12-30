@@ -1,35 +1,54 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ProfilDropdown } from "./ProfilDropdown";
 import { WeatherLocation } from "./WeatherLocation";
+import { SiteBrand } from "@/components/layout/SiteBrand";
 import AnimatedContent from "@/components/ui/AnimatedContent";
 
-function Brand() {
+const primaryLinks = [
+  { href: "/", label: "Beranda" },
+  { href: "/artikel", label: "Artikel" },
+] as const;
+
+const mobileLinks = [
+  { href: "/#program", label: "Program" },
+  { href: "/#kontak", label: "Kontak" },
+] as const;
+
+function NavigationLinks({ mobile = false }: { mobile?: boolean }) {
   return (
-    <Link
-      className="brand"
-      href="/"
-      aria-label="Portal Resmi DISKOMINFOSP, Beranda"
-    >
-      <Image
-        className="brand-logo"
-        src="/images/brand/logo-diskominfo.png"
-        alt=""
-        width={56}
-        height={56}
-        priority
-      />
-      <span className="brand-copy">
-        <strong>Portal Resmi DISKOMINFOSP</strong>
-        <small>Pemerintah Kabupaten Muara Enim</small>
-      </span>
-    </Link>
+    <>
+      {primaryLinks.map(({ href, label }) => (
+        <Link href={href} key={label}>
+          {label}
+        </Link>
+      ))}
+      {mobile ? <Link href="/profil">Profil</Link> : <ProfilDropdown />}
+      {mobile &&
+        mobileLinks.map(({ href, label }) => (
+          <Link href={href} key={label}>
+            {label}
+          </Link>
+        ))}
+    </>
   );
 }
 
 export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
   return (
-    <header className="site-header">
+    <header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
       <AnimatedContent
         className="contents"
         distance={18}
@@ -37,11 +56,14 @@ export function Navbar() {
         stagger={0.08}
         trigger="mount"
       >
-        <Brand />
+        <SiteBrand
+          variant="header"
+          title="Portal Resmi DISKOMINFOSP"
+          ariaLabel="Portal Resmi DISKOMINFOSP, Beranda"
+          preload
+        />
         <nav className="desktop-nav" aria-label="Navigasi utama">
-          <Link href="/">Beranda</Link>
-          <Link href="/artikel">Artikel</Link>
-          <ProfilDropdown />
+          <NavigationLinks />
         </nav>
         <div className="header-tools">
           <WeatherLocation />
@@ -53,11 +75,7 @@ export function Navbar() {
             <span />
           </summary>
           <nav aria-label="Menu">
-            <Link href="/">Beranda</Link>
-            <Link href="/artikel">Artikel</Link>
-            <Link href="/profil">Profil</Link>
-            <a href="#program">Program</a>
-            <a href="#kontak">Kontak</a>
+            <NavigationLinks mobile />
           </nav>
         </details>
       </AnimatedContent>

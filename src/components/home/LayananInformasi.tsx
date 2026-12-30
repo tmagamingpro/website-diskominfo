@@ -12,14 +12,14 @@ const services: {
     description:
       "Sampaikan laporan, keluhan layanan publik, dan aspirasi untuk Muara Enim.",
     icon: "megaphone",
-    href: "#kontak",
+    href: "https://latihan.lapor.go.id/instansi/pemerintah-kabupaten-muara-enim",
   },
   {
     title: "Informasi Publik",
     description:
       "Akses keterbukaan informasi PPID dan data statistik Kabupaten Muara Enim.",
     icon: "search",
-    href: "/artikel",
+    href: "https://ppid.muaraenimkab.go.id/alur-layanan",
   },
   {
     title: "Pemerintah",
@@ -29,7 +29,7 @@ const services: {
     href: "/profil",
   },
   {
-    title: "Persandian dan TTE",
+    title: "Keamanan Siber",
     description: "Dukungan keamanan informasi dan tanda tangan elektronik.",
     icon: "shield",
     href: "#kontak",
@@ -37,9 +37,9 @@ const services: {
   {
     title: "Umum",
     description:
-      "Layanan publik, liputan media, dan edukasi literasi digital masyarakat.",
+      "Layanan edukasi literasi digital masyarakat.",
     icon: "people",
-    href: "#kontak",
+    href: "https://perpustakaan.muaraenimkab.go.id/opac",
   },
 ];
 

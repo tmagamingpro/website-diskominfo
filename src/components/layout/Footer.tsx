@@ -1,7 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
+import { SiteBrand } from "@/components/layout/SiteBrand";
 import AnimatedContent from "@/components/ui/AnimatedContent";
+import GlassIcons from "@/components/GlassIcons";
 
 export function Footer() {
   return (
@@ -17,34 +18,45 @@ export function Footer() {
             className="footer-identity"
             aria-label="Identitas DISKOMINFOSP"
           >
-            <Link className="footer-brand" href="/">
-              <Image
-                className="footer-brand-logo"
-                src="/images/brand/logo-diskominfo.png"
-                alt=""
-                width={56}
-                height={56}
-              />
-              <span className="footer-brand-copy">
-                <strong>Portal Resmi DISKOMINFO-SP</strong>
-                <small>Pemerintah Kabupaten Muara Enim</small>
-              </span>
-            </Link>
+            <SiteBrand variant="footer" title="Portal Resmi DISKOMINFO-SP" />
             <div className="footer-socials" aria-label="Media sosial">
-              <span
-                className="footer-social-icon"
-                role="img"
-                aria-label="Instagram"
-              >
-                <Icon name="instagram" size={19} />
-              </span>
-              <span
-                className="footer-social-icon"
-                role="img"
-                aria-label="YouTube"
-              >
-                <Icon name="youtube" size={20} />
-              </span>
+              <GlassIcons
+                items={[
+                  {
+                    icon: <Icon name="instagram" size={22 } />,
+                    label: "Instagram",
+                    href: "https://www.instagram.com/diskominfosp_muaraenim/",
+                    target: "_blank",
+                  },
+                  {
+                    icon: <Icon name="youtube" size={23} />,
+                    label: "YouTube",
+                    href: "https://www.youtube.com/@kominfo.muaraenim",
+                    target: "_blank",
+                  },
+                ]}
+                size={40}
+                gap={16}
+                columns={2}
+                roundness={0.6}
+                refraction={0.8}
+                bevel={0.6}
+                dispersion={0}
+                frost={0.2}
+                shine={0.85}
+                tint="#dfdfdf"
+                tintOpacity={0.2}
+                iconColor="#ffffff"
+                plate="none"
+                tilt={30}
+                spread={0.5}
+                hover="press"
+                parallax={1}
+                labels="hover"
+                intro
+                theme="dark"
+                className="footer-glass-icons"
+              />
             </div>
           </section>
 
@@ -52,7 +64,7 @@ export function Footer() {
             <h2>Jelajahi</h2>
             <Link href="/">Beranda</Link>
             <Link href="/artikel">Artikel</Link>
-            <Link href="/aboutme">Profil</Link>
+            <Link href="/profil">Profil</Link>
           </nav>
 
           <section

@@ -5,68 +5,34 @@ import { KontakForm } from "@/components/home/KontakForm";
 import { LayananInformasi } from "@/components/home/LayananInformasi";
 import { LokasiSection } from "@/components/home/LokasiSection";
 import { ProgramGrid } from "@/components/home/ProgramGrid";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/navbar/Navbar";
-import AnimatedContent from "@/components/ui/AnimatedContent";
+import { HomeSectionReveal } from "@/components/home/HomeSectionReveal";
 
 export default function BerandaPage() {
   return (
     <>
       <div className="hero-wrap" id="beranda">
-        <Navbar />
         <HeroCarousel />
       </div>
       <main id="main-content">
-        <AnimatedContent
-          className="contents"
-          distance={28}
-          duration={0.75}
-          threshold={0.15}
-        >
+        <HomeSectionReveal>
           <KataPengantar />
-        </AnimatedContent>
-        <AnimatedContent
-          className="contents"
-          distance={28}
-          duration={0.75}
-          threshold={0.15}
-        >
+        </HomeSectionReveal>
+        <HomeSectionReveal>
           <ProgramGrid />
-        </AnimatedContent>
-        <AnimatedContent
-          className="contents"
-          distance={28}
-          duration={0.75}
-          threshold={0.15}
-        >
+        </HomeSectionReveal>
+        <HomeSectionReveal>
           <LayananInformasi />
-        </AnimatedContent>
-        <AnimatedContent
-          className="contents"
-          distance={28}
-          duration={0.75}
-          threshold={0.15}
-        >
+        </HomeSectionReveal>
+        <HomeSectionReveal>
           <DokumentasiSection />
-        </AnimatedContent>
-        <AnimatedContent
-          className="contents"
-          distance={28}
-          duration={0.75}
-          threshold={0.15}
-        >
+        </HomeSectionReveal>
+        <HomeSectionReveal>
           <LokasiSection />
-        </AnimatedContent>
-        <AnimatedContent
-          className="contents"
-          distance={28}
-          duration={0.75}
-          threshold={0.15}
-        >
+        </HomeSectionReveal>
+        <HomeSectionReveal>
           <KontakForm />
-        </AnimatedContent>
+        </HomeSectionReveal>
       </main>
-      <Footer />
     </>
   );
 }
