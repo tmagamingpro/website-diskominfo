@@ -21,8 +21,12 @@ export function PageReadyGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [activePath, setActivePath] = useState<string | null>(null);
   const [mapReadyPath, setMapReadyPath] = useState<string | null>(null);
+  const isArticleRoute =
+    pathname === "/artikel" || pathname.startsWith("/artikel/");
   const requiresMap = pathname === "/";
-  const ready = activePath === pathname && (!requiresMap || mapReadyPath === pathname);
+  const ready =
+    isArticleRoute ||
+    (activePath === pathname && (!requiresMap || mapReadyPath === pathname));
 
   useEffect(() => {
     setActivePath(pathname);

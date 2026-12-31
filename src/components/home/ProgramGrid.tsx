@@ -1,6 +1,11 @@
-const programs = Array.from({ length: 6 }, (_, index) => index + 1);
+import { mockProgramCards } from "@/lib/data/program-cards";
+import type { ProgramCardViewModel } from "@/lib/types/program";
 
-export function ProgramGrid() {
+export function ProgramGrid({
+  programs = mockProgramCards,
+}: {
+  programs?: ProgramCardViewModel[];
+}) {
   return (
     <section
       className="program-section section-wrap"
@@ -14,12 +19,10 @@ export function ProgramGrid() {
       </div>
       <div className="program-grid">
         {programs.map((program) => (
-          <article className="program-card" key={program}>
+          <article className="program-card" key={program.id}>
             <span className="program-orbit" aria-hidden="true" />
-            <span className="program-status">
-              Program {String(program).padStart(2, "0")}
-            </span>
-            <p>Belum ada konten.</p>
+            <span className="program-status">{program.label}</span>
+            <p>{program.description}</p>
           </article>
         ))}
       </div>

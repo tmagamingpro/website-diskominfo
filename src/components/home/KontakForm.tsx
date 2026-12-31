@@ -1,4 +1,5 @@
 import FoldSend from "@/components/ui/FoldSend";
+import { contactFieldNames } from "@/lib/types/contact";
 import { PhoneNumberInput } from "./PhoneNumberInput";
 
 export function KontakForm() {
@@ -19,7 +20,7 @@ export function KontakForm() {
             <label>
               Nama Lengkap
               <input
-                name="name"
+                name={contactFieldNames.name}
                 autoComplete="name"
                 placeholder="Nama lengkap"
                 required
@@ -28,7 +29,7 @@ export function KontakForm() {
             <label>
               Email
               <input
-                name="email"
+                name={contactFieldNames.email}
                 type="email"
                 autoComplete="email"
                 placeholder="nama@email.com"
@@ -43,12 +44,15 @@ export function KontakForm() {
           <div className="contact-column">
             <label>
               Pesan
-              <input name="subject" placeholder="Judul pesan" />
+              <input
+                name={contactFieldNames.subject}
+                placeholder="Judul pesan"
+              />
             </label>
             <label className="message-label">
               <span className="sr-only">Isi pesan</span>
               <textarea
-                name="message"
+                name={contactFieldNames.message}
                 rows={5}
                 placeholder="Tuliskan pesan Anda..."
                 required
@@ -61,7 +65,11 @@ export function KontakForm() {
               successLabel="Terkirim"
               retryLabel="Coba Lagi"
               background="var(--navy)"
+              disabled
             />
+            <p className="contact-integration-note">
+              Pengiriman pesan akan aktif setelah backend terhubung.
+            </p>
           </div>
         </div>
       </form>

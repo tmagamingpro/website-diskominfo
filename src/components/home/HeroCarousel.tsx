@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useEffect,
   useRef,
@@ -8,25 +9,27 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { heroCarouselItems } from "@/lib/data/hero-carousel";
+import type { ArticleSummary } from "@/lib/types/article";
 
-export function HeroCarousel() {
+export function HeroCarousel({ items }: { items: ArticleSummary[] }) {
+  const itemCount = items.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const dragRef = useRef({ pointerId: -1, startX: 0, moved: false });
 
   const show = (index: number) => {
-    const count = heroCarouselItems.length;
-    setActiveIndex((index + count) % count);
+    if (itemCount === 0) return;
+    setActiveIndex((index + itemCount) % itemCount);
   };
 
   const move = (direction: -1 | 1) => show(activeIndex + direction);
 
   useEffect(() => {
+    if (itemCount < 2) return;
     const timer = window.setInterval(() => {
-      setActiveIndex((index) => (index + 1) % heroCarouselItems.length);
+      setActiveIndex((index) => (index + 1) % itemCount);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [itemCount]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -51,9 +54,7 @@ export function HeroCarousel() {
     const distance = event.clientX - drag.startX;
     if (Math.abs(distance) > 45) {
       setActiveIndex(
-        (index) =>
-          (index + (distance < 0 ? 1 : -1) + heroCarouselItems.length) %
-          heroCarouselItems.length,
+        (index) => (index + (distance < 0 ? 1 : -1) + itemCount) % itemCount,
       );
     }
     drag.pointerId = -1;
@@ -69,12 +70,16 @@ export function HeroCarousel() {
     dragRef.current.moved = false;
   };
 
-  const previousIndex =
-    (activeIndex - 1 + heroCarouselItems.length) % heroCarouselItems.length;
-  const nextIndex = (activeIndex + 1) % heroCarouselItems.length;
-  const active = heroCarouselItems[activeIndex];
-  const previous = heroCarouselItems[previousIndex];
-  const next = heroCarouselItems[nextIndex];
+  if (itemCount === 0) return null;
+
+  const currentIndex = activeIndex % itemCount;
+  const previousIndex = (currentIndex - 1 + itemCount) % itemCount;
+  const nextIndex = (currentIndex + 1) % itemCount;
+  const active = items[currentIndex];
+  const previous = items[previousIndex];
+  const next = items[nextIndex];
+
+  if (!active || !previous || !next) return null;
 
   return (
     <section className="home-carousel" aria-label="Berita pilihan">
@@ -112,7 +117,7 @@ export function HeroCarousel() {
         >
           <Image
             className="home-carousel-preview-image"
-            src={previous.src}
+            src={previous.imageUrl}
             alt=""
             fill
             sizes="14vw"
@@ -123,24 +128,32 @@ export function HeroCarousel() {
 
         <article
           className="home-carousel-current"
-          key={active.src}
+          key={active.slug}
           aria-live="polite"
         >
           <div className="home-carousel-media">
-            <Image
-              className="home-carousel-image"
-              src={active.src}
-              alt={active.alt}
-              fill
-              sizes="(max-width: 760px) 100vw, 34vw"
-              priority
-              draggable={false}
-            />
+            <Link
+              className="home-carousel-article-cover"
+              href={`/artikel/${active.slug}`}
+              aria-label={`Baca artikel: ${active.title}`}
+            >
+              <Image
+                className="home-carousel-image"
+                src={active.imageUrl}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 100vw, 34vw"
+                priority
+                draggable={false}
+              />
+            </Link>
             <span className="home-carousel-media-tag">DISKOMINFOSP</span>
           </div>
           <div className="home-carousel-copy">
-            <h2 className="home-carousel-title">{active.title}</h2>
-            <p>{active.subtitle}</p>
+            <h2 className="home-carousel-title">
+              <Link href={`/artikel/${active.slug}`}>{active.title}</Link>
+            </h2>
+            <p>{active.summary}</p>
             <span className="home-carousel-source">
               Portal Resmi Pemerintah Kabupaten Muara Enim
             </span>
@@ -155,7 +168,7 @@ export function HeroCarousel() {
         >
           <Image
             className="home-carousel-preview-image"
-            src={next.src}
+            src={next.imageUrl}
             alt=""
             fill
             sizes="14vw"
@@ -175,20 +188,20 @@ export function HeroCarousel() {
           <Icon name="arrow" size={19} />
         </button>
         <div className="home-carousel-dots" aria-label="Pilih berita">
-          {heroCarouselItems.map((item, index) => (
+          {items.map((item, index) => (
             <button
-              className={`home-carousel-dot${activeIndex === index ? " is-active" : ""}`}
-              key={item.title}
+              className={`home-carousel-dot${currentIndex === index ? " is-active" : ""}`}
+              key={item.id}
               type="button"
               onClick={() => show(index)}
               aria-label={`Berita ${index + 1}: ${item.title}`}
-              aria-current={activeIndex === index ? "true" : undefined}
+              aria-current={currentIndex === index ? "true" : undefined}
             />
           ))}
         </div>
         <span className="home-carousel-count">
-          {String(activeIndex + 1).padStart(2, "0")} /{" "}
-          {String(heroCarouselItems.length).padStart(2, "0")}
+          {String(currentIndex + 1).padStart(2, "0")} /{" "}
+          {String(itemCount).padStart(2, "0")}
         </span>
         <button
           className="home-carousel-arrow"

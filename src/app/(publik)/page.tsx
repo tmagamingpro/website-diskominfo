@@ -6,13 +6,18 @@ import { LayananInformasi } from "@/components/home/LayananInformasi";
 import { LokasiSection } from "@/components/home/LokasiSection";
 import { ProgramGrid } from "@/components/home/ProgramGrid";
 import { HomeSectionReveal } from "@/components/home/HomeSectionReveal";
+import { getLatestArticles } from "@/lib/repositories/article-repository";
 
-export default function BerandaPage() {
+export default async function BerandaPage() {
+  const latestArticles = await getLatestArticles(4);
+
   return (
     <>
-      <div className="hero-wrap" id="beranda">
-        <HeroCarousel />
-      </div>
+      <HomeSectionReveal>
+        <div className="hero-wrap" id="beranda">
+          <HeroCarousel items={latestArticles} />
+        </div>
+      </HomeSectionReveal>
       <main id="main-content">
         <HomeSectionReveal>
           <KataPengantar />
@@ -24,7 +29,7 @@ export default function BerandaPage() {
           <LayananInformasi />
         </HomeSectionReveal>
         <HomeSectionReveal>
-          <DokumentasiSection />
+          <DokumentasiSection article={latestArticles[0]} />
         </HomeSectionReveal>
         <HomeSectionReveal>
           <LokasiSection />

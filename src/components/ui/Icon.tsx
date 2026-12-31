@@ -7,6 +7,7 @@ export type IconName =
   | "arrow"
   | "megaphone"
   | "search"
+  | "calendar"
   | "building"
   | "shield"
   | "people"
@@ -50,6 +51,12 @@ const shapes: Record<IconName, ReactNode> = {
     <>
       <circle cx="10.8" cy="10.8" r="7.3" />
       <path d="m16.2 16.2 5 5" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 10h18" />
     </>
   ),
   building: (

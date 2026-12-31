@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
+import { formatArticleDate } from "@/lib/types/article";
+import type { ArticleSummary } from "@/lib/types/article";
 
-export function DokumentasiSection() {
+export function DokumentasiSection({ article }: { article?: ArticleSummary }) {
   return (
     <section className="news-section" aria-labelledby="news-title">
       <div className="news-inner">
@@ -16,29 +19,38 @@ export function DokumentasiSection() {
         </div>
         <article className="news-feature">
           <div className="news-visual">
+            {article && (
+              <Image
+                className="news-visual-image"
+                src={article.imageUrl}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 100vw, 520px"
+              />
+            )}
             <div className="news-visual-grid" />
             <div className="news-visual-content">
-              <span className="news-label">Dari Muara Enim</span>
-              <Icon name="people" size={54} />
-              <strong>
-                Gerak bersama
-                <br />
-                melayani masyarakat
-              </strong>
+              <span className="news-label">Artikel terbaru</span>
+              <strong>{article?.title ?? "Belum ada artikel terbaru"}</strong>
             </div>
-            <span className="news-visual-date">Kegiatan Pemerintah Daerah</span>
+            <span className="news-visual-date">
+              {article
+                ? formatArticleDate(article.publishedAt)
+                : "DISKOMINFOSP"}
+            </span>
           </div>
           <div className="news-copy">
             <span className="eyebrow">Berita pilihan</span>
-            <h3>
-              Informasi dan kegiatan terbaru Pemerintah Kabupaten Muara Enim
-            </h3>
+            <h3>{article?.title ?? "Informasi dan kegiatan terbaru"}</h3>
             <p>
-              Ikuti kabar pelayanan publik, program daerah, dan berbagai
-              kegiatan yang berlangsung di Kabupaten Muara Enim.
+              {article?.summary ??
+                "Artikel dan informasi terbaru Pemerintah Kabupaten Muara Enim akan tampil di sini."}
             </p>
-            <Link href="/artikel" className="news-button">
-              <Icon name="video" size={25} /> Tonton Selengkapnya
+            <Link
+              href={article ? `/artikel/${article.slug}` : "/artikel"}
+              className="news-button"
+            >
+              <Icon name="arrow" size={22} /> Baca Selengkapnya
             </Link>
           </div>
         </article>

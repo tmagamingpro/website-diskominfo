@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { contactFieldNames } from "@/lib/types/contact";
 
 export function PhoneNumberInput() {
   const [phone, setPhone] = useState("");
 
   return (
     <input
-      name="phone"
+      name={contactFieldNames.phone}
       type="tel"
       inputMode="numeric"
       autoComplete="tel"
