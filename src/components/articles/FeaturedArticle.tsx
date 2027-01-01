@@ -13,7 +13,7 @@ export function FeaturedArticle({ article }: { article: ArticleSummary }) {
       >
         <Image
           src={article.imageUrl}
-          alt="Ilustrasi untuk artikel pilihan"
+          alt={article.imageAlt || "Ilustrasi untuk artikel pilihan"}
           fill
           priority
           sizes="(max-width: 760px) 100vw, 1050px"

@@ -4,6 +4,7 @@ export interface ArticleSummary {
   title: string;
   summary: string;
   imageUrl: string;
+  imageAlt?: string;
   publishedAt: string;
 }
 

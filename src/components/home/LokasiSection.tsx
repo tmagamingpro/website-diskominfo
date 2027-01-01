@@ -1,7 +1,10 @@
+import { getSettings } from "@/lib/repositories/content-repository";
 import { Icon } from "@/components/ui/Icon";
 import { LeafletOfficeMap } from "@/components/home/LeafletOfficeMap";
 
-export function LokasiSection() {
+export async function LokasiSection() {
+  const settings = await getSettings();
+
   return (
     <section className="location-section" aria-labelledby="location-title">
       <div className="location-inner">
@@ -11,28 +14,19 @@ export function LokasiSection() {
         </div>
         <div className="location-content">
           <div className="map-card">
-            <LeafletOfficeMap />
+            <LeafletOfficeMap latitude={settings.latitude} longitude={settings.longitude} />
           </div>
           <div className="address-card">
             <span className="address-icon">
               <Icon name="building" size={29} />
             </span>
             <span className="eyebrow">Alamat</span>
-            <address>
-              Jl. Ahmad Yani No. 16, Pasar II
-              <br />
-              Muara Enim, Kabupaten Muara Enim
-              <br />
-              Sumatera Selatan 31313, Indonesia
-            </address>
-            <a
-              className="location-button"
-              href="https://maps.app.goo.gl/ph2FEXcNCDkeSEgp8"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Icon name="pin" size={23} /> Cari Lokasi
-            </a>
+            <address className="whitespace-pre-line">{settings.address}</address>
+            {settings.maps_url && (
+              <a className="location-button" href={settings.maps_url} target="_blank" rel="noreferrer">
+                <Icon name="pin" size={23} /> Cari Lokasi
+              </a>
+            )}
           </div>
         </div>
       </div>

@@ -1,8 +1,10 @@
+import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
 import AnimatedContent from "@/components/ui/AnimatedContent";
 
 export default function NotFound() {
   return (
+    <>
     <main className="not-found-page">
       <AnimatedContent
         className="contents"
@@ -23,5 +25,7 @@ export default function NotFound() {
         </div>
       </AnimatedContent>
     </main>
+    <Footer />
+    </>
   );
 }

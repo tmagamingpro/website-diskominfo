@@ -45,7 +45,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           <div className="article-detail-cover">
             <Image
               src={article.imageUrl}
-              alt="Ilustrasi artikel"
+              alt={article.imageAlt || "Ilustrasi artikel"}
               fill
               priority
               sizes="(max-width: 760px) 100vw, 1120px"

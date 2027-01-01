@@ -4,9 +4,7 @@ import { useEffect, useRef } from "react";
 import type { LeafletMap as LeafletMapInstance } from "leaflet";
 import { useMarkMapReady } from "@/components/layout/PageReadyGate";
 
-const OFFICE_COORDINATES: [number, number] = [-3.6550, 103.7769];
-
-export function LeafletOfficeMap() {
+export function LeafletOfficeMap({ latitude, longitude }: { latitude: number; longitude: number }) {
   const mapElementRef = useRef<HTMLDivElement>(null);
   const markMapReady = useMarkMapReady();
 
@@ -14,13 +12,15 @@ export function LeafletOfficeMap() {
     let map: LeafletMapInstance | undefined;
     let disposed = false;
 
+    const coordinates: [number, number] = [latitude, longitude];
+
     async function initializeMap() {
       const { LeafletMap, Marker, TileLayer } = await import("leaflet");
       const mapElement = mapElementRef.current;
 
       if (disposed || !mapElement) return;
 
-      map = new LeafletMap(mapElement).setView(OFFICE_COORDINATES, 17);
+      map = new LeafletMap(mapElement).setView(coordinates, 17);
 
       new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
@@ -28,7 +28,7 @@ export function LeafletOfficeMap() {
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
-      new Marker(OFFICE_COORDINATES, {
+      new Marker(coordinates, {
         title: "Kantor Diskominfo-SP Kabupaten Muara Enim",
         alt: "Lokasi kantor Diskominfo-SP Kabupaten Muara Enim",
       })
@@ -44,7 +44,7 @@ export function LeafletOfficeMap() {
       disposed = true;
       map?.remove();
     };
-  }, [markMapReady]);
+  }, [markMapReady, latitude, longitude]);
 
   return (
     <div

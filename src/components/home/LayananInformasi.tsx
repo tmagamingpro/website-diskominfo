@@ -1,49 +1,10 @@
 import Link from "next/link";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
+import { getServices } from "@/lib/repositories/content-repository";
 
-const services: {
-  title: string;
-  description: string;
-  icon: IconName;
-  href: string;
-}[] = [
-  {
-    title: "Pengaduan dan Aspirasi",
-    description:
-      "Sampaikan laporan, keluhan layanan publik, dan aspirasi untuk Muara Enim.",
-    icon: "megaphone",
-    href: "https://latihan.lapor.go.id/instansi/pemerintah-kabupaten-muara-enim",
-  },
-  {
-    title: "Informasi Publik",
-    description:
-      "Akses keterbukaan informasi PPID dan data statistik Kabupaten Muara Enim.",
-    icon: "search",
-    href: "https://ppid.muaraenimkab.go.id/alur-layanan",
-  },
-  {
-    title: "Pemerintah",
-    description:
-      "Fasilitasi subdomain, email dinas, dan jaringan internet untuk OPD dan desa.",
-    icon: "building",
-    href: "/profil",
-  },
-  {
-    title: "Keamanan Siber",
-    description: "Dukungan keamanan informasi dan tanda tangan elektronik.",
-    icon: "shield",
-    href: "#kontak",
-  },
-  {
-    title: "Umum",
-    description:
-      "Layanan edukasi literasi digital masyarakat.",
-    icon: "people",
-    href: "https://perpustakaan.muaraenimkab.go.id/opac",
-  },
-];
+export async function LayananInformasi() {
+  const services = await getServices();
 
-export function LayananInformasi() {
   return (
     <section className="services-section" aria-labelledby="services-title">
       <div className="services-inner">
@@ -58,11 +19,11 @@ export function LayananInformasi() {
             <Link
               href={service.href}
               className="service-card"
-              key={service.title}
+              key={service.id}
             >
               <Icon name={service.icon} size={44} />
               <span className="service-copy">
-                <strong>{service.title}</strong>
+                <strong>{service.name}</strong>
                 <small>{service.description}</small>
               </span>
               <span className="service-arrow">

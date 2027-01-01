@@ -1,11 +1,8 @@
-import { mockProgramCards } from "@/lib/data/program-cards";
-import type { ProgramCardViewModel } from "@/lib/types/program";
+import { getPrograms } from "@/lib/repositories/content-repository";
 
-export function ProgramGrid({
-  programs = mockProgramCards,
-}: {
-  programs?: ProgramCardViewModel[];
-}) {
+export async function ProgramGrid() {
+  const programs = await getPrograms();
+
   return (
     <section
       className="program-section section-wrap"
@@ -21,7 +18,7 @@ export function ProgramGrid({
         {programs.map((program) => (
           <article className="program-card" key={program.id}>
             <span className="program-orbit" aria-hidden="true" />
-            <span className="program-status">{program.label}</span>
+            <span className="program-status">{program.name}</span>
             <p>{program.description}</p>
           </article>
         ))}

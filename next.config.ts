@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "4mb" }, // untuk unggah gambar (maks. 3 MB)
   },
-  allowedDevOrigins: ["10.173.18.37", "192.168.50.251", "192.168.1.10"],
+  allowedDevOrigins: ["10.173.18.37", "192.168.50.251", "192.168.1.10", "192.168.1.8"],
   turbopack: {
     rules: {
       "*.css": {

@@ -36,7 +36,7 @@ function NavigationLinks({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
-export function Navbar() {
+export function Navbar({ logoUrl }: { logoUrl?: string | null }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -61,6 +61,7 @@ export function Navbar() {
           title="Portal Resmi DISKOMINFOSP"
           ariaLabel="Portal Resmi DISKOMINFOSP, Beranda"
           preload
+          logoUrl={logoUrl}
         />
         <nav className="desktop-nav" aria-label="Navigasi utama">
           <NavigationLinks />

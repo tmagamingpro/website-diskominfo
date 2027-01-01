@@ -8,6 +8,7 @@ type SiteBrandProps = {
   title: string;
   ariaLabel?: string;
   preload?: boolean;
+  logoUrl?: string | null;
 };
 
 const brandStyles: Record<
@@ -31,6 +32,7 @@ export function SiteBrand({
   title,
   ariaLabel,
   preload = false,
+  logoUrl,
 }: SiteBrandProps) {
   const styles = brandStyles[variant];
 
@@ -38,7 +40,7 @@ export function SiteBrand({
     <Link className={styles.link} href="/" aria-label={ariaLabel}>
       <Image
         className={styles.logo}
-        src="/images/brand/logo-diskominfo.png"
+        src={logoUrl || "/images/brand/logo-diskominfo.png"}
         alt=""
         width={56}
         height={56}

@@ -43,3 +43,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 4. npm install leaflet@beta
 5. npx shadcn@latest add @react-bits/LatticeLoader-TS-TW
 6. npx shadcn@latest add @react-bits/GlassIcons-TS-TW
+7. npm install @supabase/ssr @supabase/supabase-js server-only
