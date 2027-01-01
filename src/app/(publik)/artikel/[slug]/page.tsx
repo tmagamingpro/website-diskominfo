@@ -32,7 +32,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function DetailArtikelPage({ params }: ArticlePageProps) {
+export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = await getPublishedArticleBySlug(slug);
 

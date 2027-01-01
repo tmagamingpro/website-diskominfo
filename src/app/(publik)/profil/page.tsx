@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function ProfilPage() {
+export default function ProfileRedirectPage() {
   redirect("/profil/sejarah-visi-misi");
 }

@@ -3,6 +3,7 @@ import "./globals.css";
 import "leaflet/styles.css";
 import { Afacad, Geist, Special_Gothic_Expanded_One } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { Footer } from "@/components/layout/Footer";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 const afacad = Afacad({
@@ -36,7 +37,10 @@ export default function RootLayout({
         specialGothic.variable,
       )}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

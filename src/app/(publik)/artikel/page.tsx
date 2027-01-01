@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Berita dan informasi terbaru dari Pemerintah Kabupaten Muara Enim.",
 };
 
-export default async function ArtikelPage() {
+export default async function ArticleIndexPage() {
   const articles = await listPublishedArticles();
 
   return (

@@ -39,9 +39,6 @@ export function ProfilDropdown() {
         Profil <Icon name="chevron" size={16} />
       </summary>
       <div className="dropdown-panel">
-        <Link href="/profil" onClick={closeDropdown}>
-          Tentang Kami
-        </Link>
         <Link href="/profil/sejarah-visi-misi" onClick={closeDropdown}>
           Sejarah, Visi & Misi
         </Link>
